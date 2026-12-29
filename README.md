@@ -1,3 +1,91 @@
-# AI Setup
+# AI Setup for Coding on Windows
+Combine open source (local) and proprietary (cloud) models for VS Code setup to optimize cost and performance
 
-## 
+## Install Ollama (AI Model Package Manager)
+1. download [Ollama for Windows](https://ollama.com/download/OllamaSetup.exe)
+2. double-click exe to install Ollama.
+
+## Install Node.js
+```
+# Download and install fnm:
+winget install Schniz.fnm
+
+# In lieu of restarting the shell
+fnm env --use-on-cd --shell powershell | Out-String | Invoke-Expression
+
+# Download and install Node.js:
+fnm install --use 26
+
+# Verify the Node.js version:
+node -v # Should print "v26.15.1".
+
+# Verify npm version:
+npm -v # Should print "11.21.3".
+```
+
+## Get Open Source AI Models
+1. open PowerShell and run this command: ` ollama run qwen2.5-coder:7b`
+2. open browser and go to: http://127.0.0.1:11434/
+3. look for the output: `Ollama is running`
+4. type `/bye` to end terminal chat session
+5. use these helpful commands
+```
+ollama list
+ollama ps
+ollama serve 
+ollama run <model_name>:<size>
+ollama stop <model_name>:<size>
+```
+
+## Install VS Code AI Extensions
+1. open VS Code and install this extension: Continue - open-source AI code agent from continue.dev
+2. Continue is added to ther side panel
+
+## Get Google AI Studio API Key
+1. go to: https://aistudio.google.com/api-keys
+2. copy API key
+3. if Billing Tier is on Free Tier and you are a Google AI PRO subscriber, you can redeem $10/month in credits 
+    1. click the guided credit-claim prompt in the bottom-left sidebar -- prompt was smalll and hard to find, another offer was on top that I had to close to see it
+    2. added a minimum prepay credit for $5
+    2. consider setting a [Rate Limit](https://aistudio.google.com/rate-limit)
+    3. verify LLM usage using [Logs](https://aistudio.google.com/logs)
+
+## Configure AI Settings
+1. open `C:\Users\<YOUR USERNAME>\.continue\config.yaml`
+2. replace the content with the following:
+
+```
+name: Local & Gemini Setup
+version: 0.0.1
+schema: v1
+
+models:
+  - name: Gemini 3.1 Pro
+    provider: gemini
+    model: gemini-3.1-pro-preview
+    apiKey: <YOUR APIKEY> 
+    roles:
+      - chat
+      - edit
+      - apply
+
+  - name: Qwen 2.5 Coder 7B (Local)
+    provider: ollama
+    model: qwen2.5-coder:7b
+    apiBase: http://localhost:11434
+    roles:
+      - chat
+      - edit
+      - apply
+      - autocomplete
+```
+
+3. Reload VS Code to apply the changes by `CTRL+SHIFT+P` > Developer: Reload Window
+4. now you can toggle between models in the Continue chat pane
+
+***This setup does not waste tokens on autocomplete, instead uses the local LLM for that***
+
+## TODO: Install Hermes (Harness/Agent)
+
+
+
