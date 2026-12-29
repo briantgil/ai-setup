@@ -39,7 +39,7 @@ ollama stop <model_name>:<size>
 
 ## Install VS Code AI Extensions
 1. open VS Code and install this extension: Continue - open-source AI code agent from continue.dev
-2. Continue is added to ther side panel
+2. Continue sidebar is added
 
 ## Get Google AI Studio API Key
 1. go to: https://aistudio.google.com/api-keys
@@ -84,6 +84,29 @@ models:
 4. now you can toggle between models in the Continue chat pane
 
 ***This setup does not waste tokens on autocomplete, instead uses the local LLM for that***
+
+## Using setup with WSL 
+
+***local LLM is very slow on my laptop***
+
+1. in Windows, add `%USERPROFILE%\.wslconfig`
+
+```
+[wsl2]
+networkingMode=mirrored
+```
+
+2. shutdown WSL `wsl --shutdown` and restart it
+3. in WSL, verify networking `curl http://localhost:11434`
+4. install Continue VS Code extension for WSL
+4. copy Windows Continue config to WSL
+
+```
+mkdir -p ~/.continue
+cp /mnt/c/Users/$USER/.continue/config.yaml ~/.continue/config.yaml
+```
+
+5. open VS Code in WSL `code .`
 
 ## TODO: Install Hermes (Harness/Agent)
 
