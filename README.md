@@ -1,11 +1,25 @@
-# AI Setup for Coding on Windows
+# AI Setup for Coding
 Combine open source (local) and proprietary (cloud) models for VS Code setup to optimize cost and performance
 
-## Install Ollama (AI Model Package Manager)
+## Laptop specs
+| **Component** | **Spec** |
+|---------------|-----------|
+| **Brand**     |      Asus     |
+| **Model**     |      Vivobook S 14     |
+| **Processor** |      Inte Core Ultra 7 258V     |
+| **RAM**       |      32GB DDR5     |
+| **Storage**   |      1TB M.2 SSD     |
+| **Graphics**  |      Intel Arc 140V     |
+| **OS**        |      Windows 11     |
+| **PSU**       |      65W     |
+
+## Setup for native-Windows
+
+### Install Ollama (AI Model Package Manager and Engine)
 1. download [Ollama for Windows](https://ollama.com/download/OllamaSetup.exe)
 2. double-click exe to install Ollama.
 
-## Install Node.js
+### Install Node.js
 ```
 # Download and install fnm:
 winget install Schniz.fnm
@@ -23,7 +37,7 @@ node -v # Should print "v26.15.1".
 npm -v # Should print "11.21.3".
 ```
 
-## Get Open Source AI Models
+### Get Open Source AI Models
 1. open PowerShell and run this command: ` ollama run qwen2.5-coder:7b`
 2. open browser and go to: http://127.0.0.1:11434/
 3. look for the output: `Ollama is running`
@@ -37,11 +51,11 @@ ollama run <model_name>:<size>
 ollama stop <model_name>:<size>
 ```
 
-## Install VS Code AI Extensions
+### Install VS Code AI Extensions
 1. open VS Code and install this extension: Continue - open-source AI code agent from continue.dev
 2. Continue sidebar is added
 
-## Get Google AI Studio API Key
+### Get Google AI Studio API Key
 1. go to: https://aistudio.google.com/api-keys
 2. copy API key
 3. if Billing Tier is on Free Tier and you are a Google AI PRO subscriber, you can redeem $10/month in credits 
@@ -50,7 +64,7 @@ ollama stop <model_name>:<size>
     2. consider setting a [Rate Limit](https://aistudio.google.com/rate-limit)
     3. verify LLM usage using [Logs](https://aistudio.google.com/logs)
 
-## Configure AI Settings
+### Configure AI Settings
 1. open `C:\Users\<YOUR USERNAME>\.continue\config.yaml`
 2. replace the content with the following:
 
@@ -109,6 +123,9 @@ cp /mnt/c/Users/$USER/.continue/config.yaml ~/.continue/config.yaml
 5. open VS Code in WSL `code .`
 
 ## TODO: Install Hermes (Harness/Agent)
+
+## TODO: Model benchmarks
+
 
 
 
