@@ -20,7 +20,7 @@ Combine open source (local) and proprietary (cloud) models for VS Code setup to 
 2. double-click exe to install Ollama.
 
 ### Install Node.js
-```
+```powershell
 # Download and install fnm:
 winget install Schniz.fnm
 
@@ -43,7 +43,7 @@ npm -v # Should print "11.21.3".
 3. look for the output: `Ollama is running`
 4. type `/bye` to end terminal chat session
 5. use these helpful commands
-```
+```powershell
 ollama list
 ollama ps
 ollama serve 
@@ -68,7 +68,7 @@ ollama stop <model_name>:<size>
 1. open `C:\Users\<YOUR USERNAME>\.continue\config.yaml`
 2. replace the content with the following:
 
-```
+```yaml
 name: Local & Gemini Setup
 version: 0.0.1
 schema: v1
@@ -105,7 +105,7 @@ models:
 
 1. in Windows, add `%USERPROFILE%\.wslconfig`
 
-```
+```ini
 [wsl2]
 networkingMode=mirrored
 ```
@@ -115,7 +115,7 @@ networkingMode=mirrored
 4. install Continue VS Code extension for WSL
 4. copy Windows Continue config to WSL
 
-```
+```bash
 mkdir -p ~/.continue
 cp /mnt/c/Users/$USER/.continue/config.yaml ~/.continue/config.yaml
 ```
