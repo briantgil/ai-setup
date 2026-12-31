@@ -122,6 +122,32 @@ cp /mnt/c/Users/$USER/.continue/config.yaml ~/.continue/config.yaml
 
 5. open VS Code in WSL `code .`
 
+## LM Studio
+
+### LM Studio
+Download and install [LM Studio](https://lmstudio.ai/download)
+
+### Qwen Coder
+LM Studio > Model Search: `Qwen2.5-Coder-7B-Instruct-GGUF`, `Q4 KM` > Download
+Model Server > Load Model >  
+Model Server > Start Server
+
+### Continue
+
+C:\Users\sysadmin\.continue\config.yaml
+```yaml
+  - name: LM Studio Local
+    provider: lmstudio
+    model: AUTODETECT # or paste the exact model ID shown in LM Studio's server tab
+    apiBase: http://localhost:1234/v1
+    roles:
+      - chat
+      - edit
+      - apply
+```
+
+## TODO: LM Studio Bionic
+
 ## TODO: Install Hermes (Harness/Agent)
 
 ## TODO: Model benchmarks
