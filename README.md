@@ -122,7 +122,7 @@ cp /mnt/c/Users/$USER/.continue/config.yaml ~/.continue/config.yaml
 
 5. open VS Code in WSL `code .`
 
-## LM Studio
+## LM Studio (uses GPU over CPU)
 
 ### LM Studio
 Download and install [LM Studio](https://lmstudio.ai/download)
@@ -146,12 +146,11 @@ C:\Users\sysadmin\.continue\config.yaml
       - apply
 ```
 
-## TODO: LM Studio Bionic
-
-## TODO: Install Hermes (Harness/Agent)
-
-## TODO: Model benchmarks
-
+## Roadmap
+1. llama.cpp
+2. LM Studio Bionic (Agent)
+2. Hermes (Harness/Agent)
+3. Model benchmarks
 
 
 
